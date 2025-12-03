@@ -18,7 +18,7 @@ class DatabaseSeeder extends Seeder
         User::create([
             'name' => 'Admin User',
             'email' => 'admin@supivaa.com',
-            'password' => Hash::make('password'),
+            'password' => Hash::make('password@123'),
         ]);
 
         // Create Home Page
