@@ -43,6 +43,7 @@
                     <th>Slug</th>
                     <th>Status</th>
                     <th>Created</th>
+                    <th>Actions</th>
                 </tr>
             </thead>
             <tbody>
@@ -56,6 +57,9 @@
                         </span>
                     </td>
                     <td>{{ $page->created_at->diffForHumans() }}</td>
+                    <td>
+                        <a href="{{ route('admin.pages.edit', $page) }}" class="btn btn-sm btn-primary">Edit</a>
+                    </td>
                 </tr>
                 @endforeach
             </tbody>

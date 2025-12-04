@@ -33,7 +33,7 @@
                     ⚙️ Settings
                 </a>
             </nav>
-            <div class="p-3 mt-auto">
+            <div class="p-3 mt-auto" style="position: absolute; bottom: 20px; width: 250px;">
                 <form method="POST" action="{{ route('logout') }}">
                     @csrf
                     <button type="submit" class="btn btn-danger w-100">Logout</button>
