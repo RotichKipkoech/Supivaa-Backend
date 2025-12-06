@@ -18,7 +18,7 @@
     <div class="col-md-6">
         <div class="card">
             <div class="card-body">
-                <form action="{{ route('admin.media.update', $media) }}" method="POST">
+                <form action="{{ route('admin.media.update', $media->id) }}" method="POST">
                     @csrf
                     @method('PUT')
                     

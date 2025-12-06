@@ -24,7 +24,7 @@ class MediaController extends Controller
     public function store(Request $request)
     {
         $request->validate([
-            'file' => 'required|image|max:5120',
+            'file' => 'required|image|max:5120', // 5MB max
             'alt_text' => 'nullable|string',
         ]);
 
@@ -61,9 +61,37 @@ class MediaController extends Controller
     }
 
     public function destroy(Media $media)
-    {
+{
+    // Log the media BEFORE deletion
+    \Log::info('=== STARTING DELETE ===');
+    \Log::info('Media ID to delete: ' . $media->id);
+    \Log::info('Media path: ' . $media->path);
+    
+    // Check the media exists in DB
+    $existsBefore = Media::where('id', $media->id)->exists();
+    \Log::info('Media exists in DB before delete: ' . ($existsBefore ? 'YES' : 'NO'));
+    
+    // Delete file if exists
+    if ($media->path && Storage::disk('public')->exists($media->path)) {
         Storage::disk('public')->delete($media->path);
-        $media->delete();
-        return redirect()->route('admin.media.index')->with('success', 'Media deleted successfully!');
+        \Log::info('File deleted from storage');
+    } else {
+        \Log::info('No file to delete or file does not exist');
     }
+    
+    // Delete the database record
+    $deleteResult = $media->delete();
+    \Log::info('Delete result: ' . ($deleteResult ? 'SUCCESS' : 'FAILED'));
+    
+    // Check if it still exists
+    $existsAfter = Media::where('id', $media->id)->exists();
+    \Log::info('Media exists in DB after delete: ' . ($existsAfter ? 'YES (PROBLEM!)' : 'NO (Good)'));
+    
+    // Count total media
+    $totalMedia = Media::count();
+    \Log::info('Total media count after delete: ' . $totalMedia);
+    \Log::info('=== DELETE COMPLETE ===');
+    
+    return redirect()->route('admin.media.index')->with('success', 'Media deleted successfully!');
+}
 }
